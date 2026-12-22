@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERIUM — Technical Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
+header{padding:24px 6%;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:800;letter-spacing:4px}
+.sub{font-size:10px;letter-spacing:3px;color:#777;margin-top:5px}
+.cart{border:1px solid #222;background:white;padding:11px 16px;cursor:pointer}
+.hero{padding:55px 6% 35px}
+.hero h1{font-size:clamp(30px,5vw,54px);letter-spacing:-2px;margin:0 0 12px}
+.hero p{color:#777;margin:0}
+.products{padding:10px 6% 70px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 18px}
+.photo{aspect-ratio:4/5;background:#f2f2f0;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;letter-spacing:2px}
+.info{padding-top:15px}
+.info h2{font-size:17px;margin:0 0 8px}
+.description{font-size:13px;line-height:1.5;color:#777;min-height:38px}
+.price{font-weight:700;margin:12px 0}
+.sizes{font-size:12px;color:#777;margin-bottom:13px}
+.add{width:100%;padding:13px;background:#171717;color:white;border:0;cursor:pointer}
+.add:hover{background:#444}
+footer{padding:30px 6%;border-top:1px solid #eee;color:#777;font-size:12px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:5}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:white;padding:25px;overflow:auto}
+.panel h2{margin-top:0}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+.item{padding:15px 0;border-bottom:1px solid #eee;font-size:14px}
+.checkout{width:100%;padding:15px;background:#171717;color:white;border:0;margin-top:20px;cursor:pointer}
+@media(max-width:520px){.products{gap:28px 12px}.info h2{font-size:14px}.description{font-size:12px}.hero{padding-top:38px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">CERIUM</div>
+    <div class="sub">TECHNICAL SHOP</div>
+  </div>
+  <button class="cart" onclick="openCart()">КОРЗИНА (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <h1>Technical clothing.</h1>
+  <p>Функциональная одежда для города и outdoor.</p>
+</section>
+
+<main class="products" id="products"></main>
+
+<footer>
+  CERIUM — TECHNICAL SHOP<br><br>
+  Москва · Доставка по России
+</footer>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+  <div class="panel">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Твоя корзина</h2>
+    <div id="cartItems">Корзина пока пуста.</div>
+    <button class="checkout" onclick="sendOrder()">ОФОРМИТЬ ЗАКАЗ</button>
+  </div>
+</div>
+
+<script>
+const products=[
+ {id:1,name:"Arc'teryx Covert Cardigan",price:5990,
+  desc:"Флисовый кардиган с вязаной фактурой. Два передних кармана и карман на плече.",
+  sizes:"S — XL"},
+ {id:2,name:"Arc'teryx Proton Hoody",price:9990,
+  desc:"Лёгкий утепляющий слой. Хорошо дышит и сохраняет тепло. Вес около 390 г.",
+  sizes:"S — XL",old:13990},
+ {id:3,name:"Arc'teryx LEAF Cold WX LT Gen 2",price:13990,
+  desc:"Утеплённая модель. Цвета: Crocodile, Wolf, Black.",
+  sizes:"S — 2XL"},
+ {id:4,name:"Cronin Cotton Pants — Stratus",price:9990,
+  desc:"Брюки из хлопка. Цвет Stratus — серо-синий.",
+  sizes:"M / L / XL"}
+];
+
+let cart=[];
+
+function money(n){return n.toLocaleString("ru-RU")+" ₽"}
+
+function render(){
+ document.getElementById("products").innerHTML=products.map(p=>`
+  <article>
+   <div class="photo">ФОТО ТОВАРА ДОБАВИМ</div>
+   <div class="info">
+    <h2>${p.name}</h2>
+    <div class="description">${p.desc}</div>
+    <div class="price">${money(p.price)}
+     ${p.old?`<span style="color:#999;text-decoration:line-through;font-size:12px;margin-left:8px">${money(p.old)}</span>`:""}
+    </div>
+    <div class="sizes">Размеры: ${p.sizes}</div>
+    <button class="add" onclick="add(${p.id})">ДОБАВИТЬ В КОРЗИНУ</button>
+   </div>
+  </article>`).join("");
+}
+
+function add(id){
+ const p=products.find(x=>x.id===id);
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({...p,qty:1});
+ update();
+}
+
+function update(){
+ document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map(p=>`<div class="item">${p.name}<br>${p.qty} × ${money(p.price)}</div>`).join("")+
+ `<p><b>Итого: ${money(cart.reduce((s,p)=>s+p.price*p.qty,0))}</b></p>`:
+ "Корзина пока пуста.";
+}
+
+function openCart(){
+ document.getElementById("overlay").style.display="block";
+ update();
+}
+function closeCart(){
+ document.getElementById("overlay").style.display="none";
+}
+
+function sendOrder(){
+ if(!cart.length){alert("Добавь товары в корзину.");return}
+ const lines=cart.map(p=>`${p.name} — ${p.qty} шт. — ${money(p.price*p.qty)}`);
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ const message="Здравствуйте! Хочу оформить заказ CERIUM:\n\n"+
+ lines.join("\n")+"\n\nИтого: "+money(total)+
+ "\n\nПодскажите, пожалуйста, по наличию.";
+ navigator.clipboard.writeText(message).then(()=>{
+  alert("Заказ скопирован! Сейчас откроется Telegram. Вставь сообщение в чат с магазином.");
+  window.open("https://t.me/cerium_archive_bot","_blank");
+ }).catch(()=>{
+  prompt("Скопируй текст заказа:",message);
+ });
+}
+
+render();
+</script>
+</body>
+</html>
