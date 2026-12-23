@@ -68,10 +68,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}.footgrid{display:gr
 </div></div>
 <script>
 const products = [
- {id:'covert-cream',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Сливочный',price:5990,size:'S, M, L, XL',img:'IMG_7441.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'},
- {id:'covert-olive',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Оливковый',price:5990,size:'S, M, L, XL',img:'IMG_7437.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'},
- {id:'covert-beige',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Бежевый',price:5990,size:'S, M, L, XL',img:'IMG_7438.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'},
- {id:'covert-graphite',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Графитовый',price:5990,size:'S, M, L, XL',img:'IMG_7440.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'},
+ {id:'roa-black',group:'pants',name:'ROA × and wander Garment-Dyed Pants',color:'Black',price:12990,old:15555,size:'S, M, L, XL',img:'roa-black2.AVIF',gallery:['roa-black7.AVIF','roa-black1.AVIF','roa-black3.AVIF','roa-black4.AVIF','roa-black5.AVIF','roa-black6.AVIF'],desc:'Лёгкие брюки из 100% нейлона с водоотталкивающей обработкой. Регулируемый пояс и функциональные карманы.'},
+ {id:'roa-khaki',group:'pants',name:'ROA × and wander Garment-Dyed Pants',color:'Khaki',price:12990,old:15555,size:'S, M, L, XL',img:'roa-khaki3.AVIF',gallery:['roa-khaki1.AVIF','roa-khaki2.AVIF','roa-khaki4.AVIF','roa-khaki5.AVIF','roa-khaki6.AVIF','roa-khaki7.AVIF'],desc:'Лёгкие брюки из 100% нейлона с водоотталкивающей обработкой. Регулируемый пояс и функциональные карманы.'},
  {id:'proton',group:'outer',name:'Arc’teryx Proton Hoody',color:'Чёрный',price:9990,old:13990,size:'S, M, L, XL',img:'IMG_0873.JPG',gallery:['IMG_0874.JPG','IMG_0875.JPG','IMG_0876.JPG'],desc:'Лёгкий утепляющий слой, хорошо дышит и сохраняет тепло. Вес около 390 г.'},
  {id:'cold-crocodile',group:'outer',name:'ARC’TERYX LEAF COLD WX LT GEN 2',color:'Crocodile',price:13990,size:'S, M, L, XL, 2XL',img:'IMG_6760.JPG',desc:'Утеплённая куртка. Размер и наличие подтвердим при оформлении.'},
  {id:'cold-wolf',group:'outer',name:'ARC’TERYX LEAF COLD WX LT GEN 2',color:'Wolf',price:13990,size:'S, M, L, XL, 2XL',img:'IMG_0878.JPG',desc:'Утеплённая куртка. Размер и наличие подтвердим при оформлении.'},
@@ -79,8 +77,10 @@ const products = [
  {id:'cronin-black',group:'pants',name:'Cronin Cotton Pants',color:'Чёрный',price:9990,size:'M, L, XL',img:'IMG_0642.AVIF',desc:'Хлопковые брюки Cronin.'},
  {id:'cronin-grey',group:'pants',name:'Cronin Cotton Pants',color:'Серый',price:9990,size:'M, L, XL',img:'IMG_0637.AVIF',desc:'Хлопковые брюки Cronin.'},
  {id:'cronin-stratus',group:'pants',name:'Cronin Cotton Pants',color:'Stratus · сине-серый',price:9990,size:'M, L, XL',img:'IMG_0645.AVIF',desc:'Хлопковые брюки Cronin.'},
- {id:'roa-black',group:'pants',name:'ROA × and wander Garment-Dyed Pants',color:'Black',price:12990,old:15555,size:'S, M, L, XL',img:'roa-black1.AVIF',gallery:['roa-black2.AVIF','roa-black3.AVIF','roa-black4.AVIF','roa-black5.AVIF','roa-black6.AVIF'],desc:'Лёгкие брюки из 100% нейлона с водоотталкивающей обработкой. Регулируемый пояс, функциональные карманы и светоотражающие детали.'},
- {id:'roa-khaki',group:'pants',name:'ROA × and wander Garment-Dyed Pants',color:'Khaki',price:12990,old:15555,size:'S, M, L, XL',img:'roa-khaki1.AVIF',gallery:['roa-khaki2.AVIF','roa-khaki3.AVIF','roa-khaki4.AVIF','roa-khaki5.AVIF','roa-khaki6.AVIF','roa-khaki7.AVIF'],desc:'Лёгкие брюки из 100% нейлона с водоотталкивающей обработкой. Регулируемый пояс, функциональные карманы и светоотражающие детали.'}
+ {id:'covert-cream',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Сливочный',price:5990,size:'S, M, L, XL',img:'IMG_7441.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'},
+ {id:'covert-olive',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Оливковый',price:5990,size:'S, M, L, XL',img:'IMG_7437.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'},
+ {id:'covert-beige',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Бежевый',price:5990,size:'S, M, L, XL',img:'IMG_7438.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'},
+ {id:'covert-graphite',group:'fleece',name:'Arc’teryx Covert Cardigan',color:'Графитовый',price:5990,size:'S, M, L, XL',img:'IMG_7440.JPG',desc:'Флис внутри, вязаная фактура снаружи. Два передних кармана и карман на плече.'}
 ];
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
 let cart=[];
