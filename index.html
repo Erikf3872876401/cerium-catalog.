@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop
 .filters{display:flex;gap:8px;overflow:auto;padding:18px 0 18px;scrollbar-width:none}.filters button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;color:#444}.filters button.active{background:#171717;color:#fff;border-color:#171717}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 13px;padding-bottom:38px}
 .product{min-width:0}.photo{position:relative;background:var(--soft);border-radius:8px;overflow:hidden;aspect-ratio:4/5}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo .tag{position:absolute;top:9px;left:9px;background:#fff;border-radius:4px;padding:5px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}.thumbs{display:flex;gap:6px;overflow-x:auto;padding:7px 1px 2px;scrollbar-width:thin}.thumb{flex:0 0 42px;width:42px;height:52px;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden;opacity:.72}.thumb.active{border:1.5px solid var(--ink);opacity:1}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.photo .tag{position:absolute;top:9px;left:9px;background:#fff;border-radius:4px;padding:5px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .details{padding:10px 1px}.brandline{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.name{font-size:15px;font-weight:650;margin:3px 0}.price{font-weight:700;margin:5px 0 9px}.old{color:#999;text-decoration:line-through;font-weight:400;margin-left:7px;font-size:12px}
 .meta{color:var(--muted);font-size:12px;margin:0 0 9px}.choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.choice{border:1px solid #ddd;border-radius:20px;padding:6px 9px;background:white;font-size:11px;color:#333}.choice.selected{border-color:#171717;background:#171717;color:white}
 select{width:100%;border:1px solid #ddd;border-radius:6px;background:#fff;padding:9px;margin:4px 0 8px;color:#222}
@@ -78,19 +78,23 @@ const products = [
  {id:'cold-black',group:'outer',name:'ARC’TERYX LEAF COLD WX LT GEN 2',color:'Black',price:13990,size:'S, M, L, XL, 2XL',img:'IMG_0879.JPG',desc:'Утеплённая куртка. Размер и наличие подтвердим при оформлении.'},
  {id:'cronin-black',group:'pants',name:'Cronin Cotton Pants',color:'Чёрный',price:9990,size:'M, L, XL',img:'IMG_0642.AVIF',desc:'Хлопковые брюки Cronin.'},
  {id:'cronin-grey',group:'pants',name:'Cronin Cotton Pants',color:'Серый',price:9990,size:'M, L, XL',img:'IMG_0637.AVIF',desc:'Хлопковые брюки Cronin.'},
- {id:'cronin-stratus',group:'pants',name:'Cronin Cotton Pants',color:'Stratus · сине-серый',price:9990,size:'M, L, XL',img:'IMG_0645.AVIF',desc:'Хлопковые брюки Cronin.'}
+ {id:'cronin-stratus',group:'pants',name:'Cronin Cotton Pants',color:'Stratus · сине-серый',price:9990,size:'M, L, XL',img:'IMG_0645.AVIF',desc:'Хлопковые брюки Cronin.'},
+ {id:'roa-black',group:'pants',name:'ROA × and wander Garment-Dyed Pants',color:'Black',price:12990,old:15555,size:'S, M, L, XL',img:'roa-black1.AVIF',gallery:['roa-black2.AVIF','roa-black3.AVIF','roa-black4.AVIF','roa-black5.AVIF','roa-black6.AVIF'],desc:'Лёгкие брюки из 100% нейлона с водоотталкивающей обработкой. Регулируемый пояс, функциональные карманы и светоотражающие детали.'},
+ {id:'roa-khaki',group:'pants',name:'ROA × and wander Garment-Dyed Pants',color:'Khaki',price:12990,old:15555,size:'S, M, L, XL',img:'roa-khaki1.AVIF',gallery:['roa-khaki2.AVIF','roa-khaki3.AVIF','roa-khaki4.AVIF','roa-khaki5.AVIF','roa-khaki6.AVIF','roa-khaki7.AVIF'],desc:'Лёгкие брюки из 100% нейлона с водоотталкивающей обработкой. Регулируемый пояс, функциональные карманы и светоотражающие детали.'}
 ];
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
 let cart=[];
 const root=document.getElementById('products');
-function card(p){return `<article class="product" data-group="${p.group}">
- <div class="photo"><img src="images/${p.img}" alt="${p.name} — ${p.color}" loading="lazy" onerror="this.style.opacity='.15'"><span class="tag">${p.color}</span></div>
+function card(p){const photos=[p.img,...(p.gallery||[])];return `<article class="product" data-group="${p.group}">
+ <div class="photo"><img id="photo-${p.id}" src="images/${p.img}" alt="${p.name} — ${p.color}" loading="lazy" onerror="this.style.opacity='.15'"><span class="tag">${p.color}</span></div>
+ ${photos.length>1?`<div class="thumbs" aria-label="Фотографии ${p.name} ${p.color}">${photos.map((src,i)=>`<button class="thumb${i===0?' active':''}" type="button" aria-label="Фото ${i+1}" onclick="changePhoto('${p.id}','${src}',this)"><img src="images/${src}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
  <div class="details"><div class="brandline">CERIUM selection</div><div class="name">${p.name}</div>
  <div class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</div>
  <p class="meta">Цвет: ${p.color} · Размеры: ${p.size}</p>
  <select id="size-${p.id}" aria-label="Размер для ${p.name}"><option value="">Выберите размер</option>${p.size.split(', ').map(s=>`<option>${s}</option>`).join('')}</select>
  <button class="add" onclick="addToCart('${p.id}')">Добавить в корзину</button><p class="desc">${p.desc}</p></div></article>`}
 function render(){root.innerHTML=products.map(card).join('')}
+function changePhoto(id,src,button){const img=document.getElementById('photo-'+id);if(img)img.src='images/'+src;const row=button.parentElement;row.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));button.classList.add('active')}
 function addToCart(id){const p=products.find(x=>x.id===id),size=document.getElementById('size-'+id).value;if(!size){alert('Пожалуйста, выберите размер.');return}const key=id+'-'+size;const found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,id,size,qty:1});updateCart();document.getElementById('openCart').animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:220})}
 function updateCart(){document.getElementById('count').textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cartrow"><img src="images/${p.img}" alt=""><div><b>${p.name}</b><small>${p.color} · ${x.size} · ${x.qty} шт.</small><small>${money(p.price*x.qty)}</small></div><button class="remove" onclick="removeItem('${x.key}')">Удалить</button></div>`}).join(''):'<div class="empty">Корзина пока пуста.</div>';document.getElementById('total').textContent=money(cart.reduce((a,x)=>a+products.find(y=>y.id===x.id).price*x.qty,0))}
 function removeItem(key){cart=cart.filter(x=>x.key!==key);updateCart()}
